@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: blood-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - blood-net
+
+  backend:
+    build: ./backend
+    container_name: blood-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/blooddonation
+      - PORT=5000
+      - JWT_SECRET=your_secret_key
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+    networks:
+      - blood-net
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: blood-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - blood-net
+    restart: unless-stopped
+
+networks:
+  blood-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

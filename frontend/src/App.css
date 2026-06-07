@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body { 
+  font-family:'Outfit',sans-serif; 
+  background:#080b14; 
+  color:#e8eaf4;
+}
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-thumb { background:rgba(255,61,90,0.3); border-radius:4px; }
